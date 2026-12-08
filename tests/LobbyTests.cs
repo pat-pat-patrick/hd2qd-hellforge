@@ -58,7 +58,7 @@ namespace HellForge.Tests
                 Assert.Null(Lobbies.BackendUrl(run));
                 Assert.Null(Lobbies.BackendUrl(null));
                 Directory.CreateDirectory(Path.Combine(run, "backend"));
-                // as HellForge 0.4.0-beta writes it (a run of 2026-11-10)
+                // as HellForge 0.4.0-beta writes it
                 File.WriteAllText(Path.Combine(run, "backend", "ready.json"),
                     "{\"scope\":\"synthetic-local-backend\",\"urls\":[\"http://127.0.0.1:42385\"],\"mode\":\"LocalSession\",\"startupFixtures\":true,\"lifetimeSeconds\":0}");
                 Assert.Equal("http://127.0.0.1:42385", Lobbies.BackendUrl(run));

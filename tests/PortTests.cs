@@ -217,7 +217,7 @@ namespace HellForge.Tests
                     Plugin.Found(f.Home, true);
                     var official = Path.Combine(f.Root, "official", "data");
                     var hfData = Path.Combine(f.Install, "game", "data");
-                    // a loader's boot: the game's own script, different in the two builds (Boot Mod Loader, 2026-11-11)
+                    // a loader's boot: the game's own script, different in the two builds (Boot Mod Loader)
                     FakeGame(official, new Dictionary<string, byte[]> { ["1111111111111111"] = Patch((0xF, Scan.Lua, Encoding.UTF8.GetBytes("-- newer boot"))) });
                     FakeGame(hfData, new Dictionary<string, byte[]> { ["2222222222222222"] = Patch((0xF, Scan.Lua, Encoding.UTF8.GetBytes("-- older boot!!"))) });
                     var lib = Path.Combine(f.Library, "Loader_01");
@@ -262,15 +262,18 @@ namespace HellForge.Tests
                     var src = Path.Combine(lib, "ee6b1ba7e22d71ed.patch_0");
                     var bytes = Patch((0xB, Scan.RenderConfig, Encoding.UTF8.GetBytes("rebuilt on HellForge's own")));
                     File.WriteAllBytes(src, bytes);
-                    Func<string, Dictionary<string, object>> host = madeFor => new Dictionary<string, object>
+                    Func<string, bool?, Dictionary<string, object>> hostPort = (madeFor, port) =>
                     {
-                        ["api"] = 2L, ["home"] = f.Home, ["lang"] = "en", ["data"] = official,
-                        ["mods"] = (Func<List<Dictionary<string, object>>>)(() => new List<Dictionary<string, object>>
+                        var mod = new Dictionary<string, object> { ["id"] = "port0001", ["name"] = "Holo port", ["path"] = lib, ["for"] = madeFor,
+                            ["files"] = new List<object> { new Dictionary<string, object> { ["src"] = src, ["name"] = "ee6b1ba7e22d71ed.patch_4" } } };
+                        if (port != null) mod["port"] = port.Value;
+                        return new Dictionary<string, object>
                         {
-                            new Dictionary<string, object> { ["id"] = "port0001", ["name"] = "Holo port", ["path"] = lib, ["for"] = madeFor,
-                                ["files"] = new List<object> { new Dictionary<string, object> { ["src"] = src, ["name"] = "ee6b1ba7e22d71ed.patch_4" } } },
-                        }),
+                            ["api"] = 2L, ["home"] = f.Home, ["lang"] = "en", ["data"] = official,
+                            ["mods"] = (Func<List<Dictionary<string, object>>>)(() => new List<Dictionary<string, object>> { mod }),
+                        };
                     };
+                    Func<string, Dictionary<string, object>> host = madeFor => hostPort(madeFor, null);
                     Plugin.TargetDeploy(host("hellforge"));
                     var placed = Path.Combine(f.Mods, "Holo port", "ee6b1ba7e22d71ed.patch_4");
                     Assert.Equal(bytes, File.ReadAllBytes(placed));                        // its render configuration kept
@@ -283,6 +286,17 @@ namespace HellForge.Tests
                     Plugin.TargetDeploy(host(null));
                     Assert.Equal("converted", Deployed.Load(f.Home, f.Install)["port0001"].How);
                     Assert.Equal("converted", ((Dictionary<string, object>)Plugin.TargetStatus(host(null))["mods"])["port0001"]);
+
+                    // for HellForge, the manager saying it is made for it: as it is again
+                    Plugin.TargetDeploy(hostPort("hellforge", true));
+                    Assert.Equal(bytes, File.ReadAllBytes(placed));
+                    Assert.Equal("link", Deployed.Load(f.Home, f.Install)["port0001"].How);
+
+                    // for HellForge by the player's choice, a mod for both games: made ready, its
+                    // render configuration left out as for any mod
+                    Plugin.TargetDeploy(hostPort("hellforge", false));
+                    Assert.Equal("converted", Deployed.Load(f.Home, f.Install)["port0001"].How);
+                    Assert.Equal("converted", ((Dictionary<string, object>)Plugin.TargetStatus(hostPort("hellforge", false))["mods"])["port0001"]);
                 }
                 finally { Install.PlacesOverride = null; }
             }

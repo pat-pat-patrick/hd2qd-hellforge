@@ -13,7 +13,7 @@ namespace HellForge.Tests
 {
     /// <summary>A HellForge installation in %TEMP% and a command line that answers as
     /// HellForge.Cli.exe 0.4.0-beta does for the commands the plugin uses (the JSON shapes of
-    /// external-launchers.md and of `mods`/`status` read on a real installation 2026-11-11).
+    /// external-launchers.md and of `mods`/`status` read on a real installation).
     /// Pack ids follow CosmeticPacks.Parse; groups: a code mod is gameplay unless its manifest
     /// says per-player, a pack is cosmetic.</summary>
     sealed class FakeHellForge : IDisposable

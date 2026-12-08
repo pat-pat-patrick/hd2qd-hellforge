@@ -9,7 +9,7 @@ using System.Text;
 namespace Hd2Qd.HellForge
 {
     /// <summary>HellForge as a deploy target of HD2 Mod Quick Deploy (the manager's Targets and
-    /// PluginTargets; the user, 2026-11-11: "我需要在管理器能正常管理 HellForge 的 MOD"). The
+    /// PluginTargets). The
     /// manager keeps HellForge's own list of mods, order and options; a deploy hands this plugin
     /// that list as host["mods"]: each enabled mod with every file a deploy puts in the game, its
     /// options and sub-options already chosen, named as the game folder would have them.
@@ -81,7 +81,7 @@ namespace Hd2Qd.HellForge
             if (!s.GameCopy) throw new HfError(Words.Get(lang, "not_ready"));
             var r = Deployed.Run(home, install, Data(host), Mods(host), lang);
             // a code mod with sources placed: compiled now, with the deploy's progress, so the
-            // next start does not wait for it (the user, 2026-11-12: "部署时编译，显示进度")
+            // next start does not wait for it
             if (r.SourcePlaced > 0) BuildSources(install, host, lang, r);
             try
             {
@@ -91,7 +91,7 @@ namespace Hd2Qd.HellForge
                 // per-player) is HellForge's to say, so the marks read the list again, only then (and
                 // MarkAll reads nothing while "every gameplay mod only for me" is off)
                 // a mod HellForge keeps shared is deployed all the same: said beside the counts, never
-                // among the mods not deployed (the user, 2026-11-15: SEAF Squad Stratagems "未部署")
+                // among the mods not deployed
                 foreach (var refused in Coop.MarkAll(home, install, again.Count > 0 || r.CodePlaced > 0 ? null : list).Refused) r.KeptShared.Add(Coop.NameIn(refused));
                 r.Step("co-op marks");
             }
@@ -112,7 +112,7 @@ namespace Hd2Qd.HellForge
         /// changed. It never fetches the compiler itself (0.4.0-beta: installTools false; "the mod
         /// tools are not installed (the launcher's Mods page: Install mod tools)"), so when it says
         /// so the plugin installs them with HellForge's mod-tools, its pinned and checksummed Zig,
-        /// and builds again (the user, 2026-11-16: a player's fresh HellForge left Scope of
+        /// and builds again (for example, a fresh HellForge left Scope of
         /// Authority out). Its progress file is read while it runs and said through the host's
         /// progress(text), when the manager gives one; what did not compile is refused, as the
         /// session would leave it out.</summary>
@@ -200,6 +200,7 @@ namespace Hd2Qd.HellForge
                 Name = m.TryGetValue("name", out var n) ? n as string : null,
                 Path = m.TryGetValue("path", out var p) ? p as string : null,
                 For = m.TryGetValue("for", out var fo) ? fo as string : null,
+                Port = m.TryGetValue("port", out var po) && po is bool pb ? pb : (bool?)null,
                 Files = (m.TryGetValue("files", out var fl) && fl is IEnumerable<object> files ? files : new object[0])
                         .OfType<Dictionary<string, object>>().Select(x => (Src: x["src"] as string, Name: x["name"] as string))
                         .Where(x => x.Src != null && x.Name != null).ToList(),
@@ -216,7 +217,12 @@ namespace Hd2Qd.HellForge
             /// <summary>The target the library says it is made for (null: both): a build made for
             /// HellForge (a port) goes in as it is, never made ready again.</summary>
             public string For;
-            public bool MadeForHellForge => For == "hellforge";
+            /// <summary>Whether a mod For a target is made for it (a port, a target's own kind of
+            /// mod, its build of a pair), as the manager says it; false: a mod for both games the
+            /// player set to HellForge, made ready like any other. Null: a manager from before
+            /// it said this, whose For always meant made for it.</summary>
+            public bool? Port;
+            public bool MadeForHellForge => For == "hellforge" && Port != false;
             public List<(string Src, string Name)> Files = new List<(string, string)>();
             /// <summary>HellForge's own kind of mod (hellforge-mod.json): its whole folder goes in as it is,
             /// HellForge builds and loads it; its id is the manifest's.</summary>
@@ -422,7 +428,7 @@ namespace Hd2Qd.HellForge
             var mine = Load(home, install);
             var games = Games(officialData, install);
             res.Step("games compared");
-            // HellForge's mods command reads every mod (1.45 s on 39 mods, 2026-11-12): read once
+            // HellForge's mods command reads every mod: read once
             // here, and again only when this deploy placed or removed one; kept from the last
             // deploy's background read while the mods folder is unchanged (ModsCache)
             var list = ModsCache.Read(home, install);
@@ -487,7 +493,7 @@ namespace Hd2Qd.HellForge
 
             // mods no longer on: their folders taken out. They are this target's own folders, so
             // they are deleted here, not through HellForge's mod-remove: every HellForge.Cli call
-            // is a process of its own, 0.4-0.8 s (2026-11-12), and HellForge.exe watches the folder
+            // is a process of its own, and HellForge.exe watches the folder
             var removedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var gone in mine.Values.Where(e => wants.All(w => !string.Equals(w.Id, e.QdId, StringComparison.OrdinalIgnoreCase))).ToList())
             {
@@ -640,7 +646,7 @@ namespace Hd2Qd.HellForge
                 // the conversion wrote (or took away) a patch file: no longer the library's own file
                 entry.How = report != null && report.Steps.Count > 0 ? "converted" : copied ? "copy" : "link";
                 if (Directory.Exists(final)) Directory.Delete(final, true);
-                // nothing of it is for HellForge's game (Boot Mod Loader: its boot only, 2026-11-11: an
+                // nothing of it is for HellForge's game (Boot Mod Loader, its boot only: an
                 // empty pack HellForge listed as a problem): not placed at all
                 if (!Directory.EnumerateFiles(building).Any(f => Placed.IsPatch(System.IO.Path.GetFileName(f)) && !f.EndsWith(".gpu_resources") && !f.EndsWith(".stream")))
                 {

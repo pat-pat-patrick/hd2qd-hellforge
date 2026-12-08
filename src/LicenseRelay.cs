@@ -7,7 +7,7 @@ using System.Threading;
 
 namespace Hd2Qd.HellForge
 {
-    /// <summary>(0.15.0, the user 2026-11-17: "接入授权") Licensed mods on HellForge. HellForge
+    /// <summary>(0.15.0) Licensed mods on HellForge. HellForge
     /// runs the game sandboxed with an AppData of its own: userdata\environment, copied into
     /// each session's folder (logs\sessions\&lt;id&gt;\game\environment) when it starts and back
     /// when it ends (HellForge's docs, steam-bridge.md). So a mod there reads no license of the
@@ -219,8 +219,8 @@ namespace Hd2Qd.HellForge
         }
 
         /// <summary>Every *.txt and *.attest of `from` into `to`, where the bytes differ; and those
-        /// `to` has that `from` has not, deleted (the user, 2026-11-17: signed out, and the beacon
-        /// on HellForge stayed: the license copied in was never taken away). With `plain`, the
+        /// `to` has that `from` has not, deleted (for example, after a sign-out the beacon on
+        /// HellForge stayed: the license copied in was never taken away). With `plain`, the
         /// segments' plaintext the same way; without, every plaintext in `to` is deleted. Files
         /// changed or deleted.</summary>
         internal static int Push(string from, string to, bool plain)

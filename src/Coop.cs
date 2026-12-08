@@ -13,7 +13,7 @@ namespace Hd2Qd.HellForge
     /// HellForge counts it as each player's own (not in the modlist code friends compare, never
     /// downloaded in co-op; docs mods.md). For packs that were "whoever installs it uses it" on the
     /// official game, such as Vanilla Plus Megapack, whose manifest says nothing and which
-    /// HellForge therefore compared (2026-11-11).
+    /// HellForge therefore compared.
     ///
     /// The change is written into the copy HellForge holds (its zip, or its folder; a hard link to
     /// the library is broken first, so the library's file stays as it was), never into the library.
@@ -43,14 +43,12 @@ namespace Hd2Qd.HellForge
 
         /// <summary>Whether the switch applies: a code mod that is not HellForge's own and not
         /// cosmetic. A cosmetic mod ("gameplay": false, such as Super Callouts and Speed Dial for
-        /// Liberty) is never compared, so "only affects me" would change nothing (the user,
-        /// 2026-11-14: the switch showed in the cosmetic group).</summary>
+        /// Liberty) is never compared, so "only affects me" would change nothing.</summary>
         public static bool Applies(Hf.Mod m) => IsCode(m) && !m.Has("bundled") && !m.Has("local-stats") && m.Group != "cosmetic";
 
         /// <summary>A code mod by HellForge's tags: "code" for a prebuilt DLL, "source" for one HellForge
         /// builds from its src\ (HellForge.Cli mods; Launch.cs, HasSource). Reading "code" alone left
-        /// every source mod out of the switch (the user, 2026-11-15: Smarter SEAF, Vertical Orbitals,
-        /// Armored Overhaul and Scope of Authority stayed shared with the setting on).</summary>
+        /// every source mod out of the switch (they stayed shared with the setting on).</summary>
         public static bool IsCode(Hf.Mod m) => m.Has("code") || m.Has("source");
 
         /// <summary>Why HellForge refused per-player, from its problem line (Mods.DecideTier): "spec"
@@ -167,21 +165,20 @@ namespace Hd2Qd.HellForge
             SaveChoices(home, choices);
         }
 
-        // ---------------------------------------------------------------- every gameplay mod (the user, 2026-11-11)
+        // ---------------------------------------------------------------- every gameplay mod
 
         /// <summary>"Every gameplay mod only affects me": each code mod HellForge counts as shared
         /// gameplay (not one HellForge ships) is marked per-player, now and whenever one comes in,
         /// so the modlist code is HellForge's own mods only and players with different mods still
-        /// match (the user, 2026-11-11: "把 gameplay mod 都声明成本地", for public matchmaking).
+        /// match in public matchmaking.
         /// HellForge refuses per-player for a mod whose changes every machine must share (network
         /// field types, a data spec: Mods.DecideTier in 0.4.0-beta): such a mod is put back as it
         /// was and remembered, by id and version, so it is not tried again until it changes.
         /// Kept in home\hellforge\coop-all.json.</summary>
         static string AllFile(string home) => Path.Combine(home, "hellforge", "coop-all.json");
 
-        /// <summary>On unless turned off: on by default (the user, 2026-11-15: "所有玩法MOD设为仅本玩家生效，
-        /// 设为默认"), so a player who never opened the setting has it on, and one who turned it off keeps
-        /// it off ("on": false in the file).</summary>
+        /// <summary>On unless turned off: on by default, so a player who never opened the setting has it
+        /// on, and one who turned it off keeps it off ("on": false in the file).</summary>
         public static bool AllOn(string home)
         {
             var all = ReadAll(home);
@@ -222,7 +219,7 @@ namespace Hd2Qd.HellForge
 
         /// <summary>Why a mod's own switch cannot be changed while the setting is on: "all" (the
         /// setting decides: it would mark the mod again at the next read, so a switch of its own
-        /// would only seem to work; the user, 2026-11-12: 锁定跟随总开关), "refused" (HellForge
+        /// would only seem to work), "refused" (HellForge
         /// would not take it per-player), or null (its switch is free: the setting is off, or the
         /// mod is not one the setting covers).</summary>
         public static string Lock(bool allOn, IDictionary<string, string> refused, Hf.Mod m)

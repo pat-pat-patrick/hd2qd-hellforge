@@ -64,7 +64,7 @@ namespace Hd2Qd.HellForge
             {
                 var o = p.StandardOutput.ReadToEndAsync();
                 var e = p.StandardError.ReadToEndAsync();
-                // a build of source mods may download Zig first (100 MB, 2.5 minutes on 2026-11-12)
+                // a build of source mods may download Zig first (100 MB)
                 bool build = args.Length > 0 && args[0] == "build-source-mods";
                 if (!p.WaitForExit(build ? 30 * 60000 : 120000))
                 {
@@ -254,7 +254,7 @@ namespace Hd2Qd.HellForge
 
         /// <summary>Whether the game is building its shader cache behind a black window: none at
         /// the session's start and no request to the backend yet (external-launchers.md, the run's
-        /// result.json "shaderCache"; HellForge's own ShaderCache.Building, read 2026-11-15).</summary>
+        /// result.json "shaderCache"; HellForge's own ShaderCache.Building).</summary>
         public static bool ShaderCacheBuilding(string run)
         {
             try
@@ -285,9 +285,8 @@ namespace Hd2Qd.HellForge
 
         /// <summary>How a session ended, for the player. HellForge's "crashed" also covers a game
         /// that wrote a crash dump while it quit as the player asked: on 25480438 quitting writes
-        /// dumps and exits with 1 (checked 2026-11-11, three sessions of 2026-11-10, no loaderCrash
-        /// nor windowsCrash). So "crash" only when the mod loader or Windows recorded one; a dump
-        /// and an exit code alone are "ended with an error".</summary>
+        /// dumps and exits with 1 (no loaderCrash nor windowsCrash). So "crash" only when the mod
+        /// loader or Windows recorded one; a dump and an exit code alone are "ended with an error".</summary>
         public enum Ending { Running, Ended, EndedWithError, Crashed, Failed }
 
         public static Ending EndingOf(Session run, Dictionary<string, object> result)

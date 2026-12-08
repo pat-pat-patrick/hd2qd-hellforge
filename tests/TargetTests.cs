@@ -112,8 +112,8 @@ namespace HellForge.Tests
             }
         }
 
-        /// <summary>HellForge's list is kept while its mods folder is unchanged (ModsCache; the user,
-        /// 2026-11-15: the read is the largest fixed part of a deploy). Must live: kept when nothing
+        /// <summary>HellForge's list is kept while its mods folder is unchanged (ModsCache; the read is
+        /// the largest fixed part of a deploy). Must live: kept when nothing
         /// changed. Must die: any change there, at any depth, reads it again.</summary>
         [Fact]
         public void HellForgesListIsKeptOnlyWhileItsModsFolderIsUnchanged()
@@ -277,7 +277,7 @@ namespace HellForge.Tests
                     Assert.Empty((List<object>)r["refused"]);
                     // its sources: compiled during the deploy by HellForge's own build, its progress said
                     Assert.Contains(f.Calls, c => c[0] == "build-source-mods");
-                    // the compiler, which HellForge's build never fetches itself, installed first (the user, 2026-11-16)
+                    // the compiler, which HellForge's build never fetches itself, installed first
                     lock (said) Assert.Contains(said, t => t.StartsWith("Downloading the compiler"));
                     Assert.Contains(f.Calls, c => c[0] == "mod-tools");
                     Assert.Contains("mod tools installed", (string)r["log"]);
@@ -304,7 +304,7 @@ namespace HellForge.Tests
 
         /// <summary>With every gameplay mod set to this player only, a mod with sources is marked as a
         /// prebuilt one is (HellForge tags it "source", not "code"), and a mod HellForge keeps shared is
-        /// deployed: said beside the counts, never among the mods not deployed (the user, 2026-11-15).</summary>
+        /// deployed: said beside the counts, never among the mods not deployed.</summary>
         [Fact]
         public void ASourceModIsMarkedAndOneHellForgeKeepsSharedIsStillDeployed()
         {

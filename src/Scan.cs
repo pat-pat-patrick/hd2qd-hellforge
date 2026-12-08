@@ -10,7 +10,7 @@ namespace Hd2Qd.HellForge
     /// <summary>What in a mod made for the official game is known to go wrong on HellForge's
     /// older game version (build 25480438), read from the mod's own patch files only:
     /// - render_config: a whole engine configuration; one built on the newer game turned the whole
-    ///   scene false-colour on HellForge (2026-11-08, Super Holo HUD): it must be rebuilt per build;
+    ///   scene false-colour on HellForge: it must be rebuilt per build;
     /// - strings tables: the game's text, whose lines differ between the builds (a mod's table
     ///   built on the newer one shows wrong or missing text);
     /// - Lua that calls Boot Mod Loader's own API (CowboyBingusModLoader.game): HellForge runs

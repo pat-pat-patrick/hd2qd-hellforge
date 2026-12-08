@@ -8,7 +8,7 @@ using Xunit;
 
 namespace HellForge.Tests
 {
-    /// <summary>The profile editor's core (the user, 2026-11-15): HellForge's own rules for a weapon
+    /// <summary>The profile editor's core: HellForge's own rules for a weapon
     /// level (WeaponLevels.Save) and a warbond item (Purchases.WarbondItem), the catalogue read out of
     /// the backend's bytes, HellForge's backup names, and a profile written back unchanged otherwise.</summary>
     public class ProfileEditTests : IDisposable
@@ -170,7 +170,7 @@ namespace HellForge.Tests
             Assert.Null(ProfileData.ReadCatalogue(Encoding.UTF8.GetBytes("MZ nothing here")));   // must die: none
         }
 
-        /// <summary>Weapon levels by the armory's categories (the user, 2026-11-15): each item id's name from
+        /// <summary>Weapon levels by the armory's categories: each item id's name from
         /// the SDK header, its slot and class from the stats schema inside HellForge.Core.dll.</summary>
         [Fact]
         public void EachWeaponHasTheArmorysCategory()

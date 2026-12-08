@@ -5,8 +5,8 @@ using System.IO;
 namespace Hd2Qd.HellForge
 {
     /// <summary>A mod HellForge has from elsewhere (put in its mods folder by hand, or by HellForge's
-    /// own Mods page) put into Quick Deploy's library from HellForge's own copy (the user,
-    /// 2026-11-16: the download is often lost, and HellForge's uninstall deletes the mods folder).
+    /// own Mods page) put into Quick Deploy's library from HellForge's own copy (the download is
+    /// often lost, and HellForge's uninstall deletes the mods folder).
     /// The manager copies it into its mod folder (host "add_to_library"), HellForge's copy is taken
     /// out, and a deploy places the library's copy back (hard links on the same drive).
     /// HellForge's own mods and Local Stats are never offered: HellForge makes them itself.</summary>

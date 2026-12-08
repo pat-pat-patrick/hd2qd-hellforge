@@ -13,7 +13,7 @@ namespace Hd2Qd.HellForge
     /// replaces is found in both games' packages (bundles.nxa: Bundles.cs) and judged:
     /// - Own: in neither game (the mod's own resource), the same on both;
     /// - Same: the game's original is byte for byte the same in both builds;
-    /// - Slight: the same sizes, a few bytes differ (2026-11-08: two laser-sight units, float rounding);
+    /// - Slight: the same sizes, a few bytes differ (for example, two laser-sight units, float rounding);
     /// - Differs: the originals differ: the mod was most likely made from the official one;
     /// - NewOnly: only the official game has it (HellForge's game never asks for it);
     /// - OldOnly: only HellForge's game has it.

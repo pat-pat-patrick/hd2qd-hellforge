@@ -11,7 +11,7 @@ namespace Hd2Qd.HellForge
     /// <summary>Before HellForge is reinstalled (its uninstall deletes the whole installation folder,
     /// docs README "Uninstall"), what the player keeps in it is copied to home\hellforge\reinstall\
     /// &lt;time&gt;: profiles and saves, the game's and the mods' settings, the launcher's settings,
-    /// Local Stats and the in-game editor's own files (the user, 2026-11-16). Mods are not: the
+    /// Local Stats and the in-game editor's own files. Mods are not: the
     /// library's come back with a deploy, and one HellForge has from elsewhere is put into the
     /// library first (Collect). After the reinstall, Restore puts back what the HellForge now there
     /// can take: a backup of another version gives less (Kind).</summary>

@@ -131,7 +131,7 @@ namespace Hd2Qd.HellForge
             return said;
         }
 
-        // ---------------------------------------------------------------- what a library mod holds (the user, 2026-11-12)
+        // ---------------------------------------------------------------- what a library mod holds
 
         /// <summary>The kinds of HellForge mod a folder is (app\sdk\docs\modding\concepts.md, "Kinds of
         /// mods"; one mod can be several): "c" (code.dll with src\, built by HellForge at deploy),

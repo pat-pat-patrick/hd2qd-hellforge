@@ -14,7 +14,7 @@ namespace Hd2Qd.HellForge
     /// command sets them, so they are written here: the whole file, every other field kept, to a
     /// temporary file and then renamed, as HellForge does. The mods it downloaded from hosts are in
     /// mods\.synced (mods.md, "Downloaded mods"); HellForge's own launcher deletes them all at
-    /// once, never while a session runs (the user, 2026-11-15: what the plugin can add).</summary>
+    /// once, never while a session runs.</summary>
     static class SyncSettings
     {
         public sealed class State

@@ -167,7 +167,7 @@ namespace Hd2Qd.HellForge
         public static string RunRoaming(string run) => Path.Combine(run, "game", "environment", "Roaming");
 
         /// <summary>Bingus Shared Loader's log: the running session's copy, else userdata's
-        /// (checked 2026-11-11 on HellForge 0.4.0-beta).</summary>
+        /// (HellForge 0.4.0-beta).</summary>
         public static string BingusLog(string install, string run) =>
             Path.Combine(run != null ? Path.Combine(run, "game", "environment", "Local") : Path.Combine(install, "userdata", "environment", "Local"),
                          "CowboyBingus", "Helldivers2", "Logs", "BingusSharedLoader.log");

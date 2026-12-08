@@ -12,7 +12,7 @@ namespace Hd2Qd.HellForge
     ///
     /// A text mod replaces a whole table, built on the official game's. HellForge's older game has
     /// a table of its own for the same id, with lines the newer one changed, added or dropped
-    /// (2026-11-08: HD2 BFV Kill Feedback's 15 tables, about 1.5 % longer on the newer build).
+    /// (for example, HD2 BFV Kill Feedback's 15 tables, about 1.5 % longer on the newer build).
     /// For HellForge the mod's own changes are carried onto the older table (a three-way merge):
     /// each line the mod changed against the official table takes the mod's text, every other
     /// line keeps HellForge's own, and lines only the mod has are added.</summary>

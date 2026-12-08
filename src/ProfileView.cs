@@ -11,7 +11,7 @@ namespace Hd2Qd.HellForge
 {
     public static partial class Plugin
     {
-        /// <summary>The profile tab (the user, 2026-11-15: the profile, and a way to edit it "by category"):
+        /// <summary>The profile tab:
         /// the profile in use and new ones, account sync, and the profile's own contents: level, currencies,
         /// weapon levels, warbonds and items by category (ProfileEdit). Only between sessions; the first
         /// change after the window opens backs the profile up where HellForge keeps its backups.</summary>
@@ -30,8 +30,8 @@ namespace Hd2Qd.HellForge
             readonly HashSet<int> peOpen = new HashSet<int>((Environment.GetEnvironmentVariable("HD2QD_HELLFORGE_OPEN") ?? "")
                 .Split(',').Select(s => int.TryParse(s, out var n) ? n : -1).Where(n => n >= 0));
 
-            // categories of HellForge's item catalogue (progressionCategory) whose kind is known (research/item_names,
-            // 2026-11-15: each from the items named in it); the others are shown by number with examples
+            // categories of HellForge's item catalogue (progressionCategory) whose kind is known (each
+            // from the items named in it); the others are shown by number with examples
             static readonly Dictionary<int, string> KnownCategories = new Dictionary<int, string>
             {
                 [1] = "pe_cat_weapons", [2] = "pe_cat_attachments", [4] = "pe_cat_exosuit", [5] = "pe_cat_boosters",
@@ -181,7 +181,7 @@ namespace Hd2Qd.HellForge
                 wmax.IsEnabled = can && pe.Weapons.Any(w => doc.WeaponLevel(w.Id) < w.MaxLevel);
                 wall.Children.Add(wmax);
                 body.Children.Add(wall);
-                // by the armory's own categories, in its order (the user, 2026-11-15), each under the game's word for it
+                // by the armory's own categories, in its order, each under the game's word for it
                 (string Slot, string Class) ClassOf(ProfileData.Package w) => peClasses != null && peClasses.TryGetValue(w.Weapon, out var c) ? c : (null, null);
                 foreach (var group in pe.Weapons.GroupBy(ClassOf).OrderBy(g => ArmoryRank(g.Key.Slot, g.Key.Class)))
                 {
@@ -191,7 +191,7 @@ namespace Hd2Qd.HellForge
                 var wgrid = new WrapPanel { MaxWidth = 900, HorizontalAlignment = HorizontalAlignment.Left };
                 foreach (var w in group.OrderBy(w => ItemName(w.Weapon) ?? "￿" + w.Weapon.ToString("X8")))
                 {
-                    // the window's own controls (the user, 2026-11-15: no plain WPF ones): a Range slider and its
+                    // the window's own controls (no plain WPF ones): a Range slider and its
                     // value, set when the drag ends, as the Forge Credits slider is
                     var cell = new DockPanel { Width = 420, Margin = new Thickness(0, 3, 16, 3) };
                     int now = Math.Min(doc.WeaponLevel(w.Id), w.MaxLevel);

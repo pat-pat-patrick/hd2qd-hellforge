@@ -32,14 +32,14 @@ namespace Hd2Qd.HellForge
             if (showTab != null) { showTab(); tabView.Read(); return; }
             if (open != null) { open.Activate(); ((View)open.Tag).Read(); return; }
             var v = new View(host, lang);
-            // a tab of the manager's window when it has them (Quick Deploy 0.25.0, the user,
-            // 2026-11-26: plugin windows piled up); else a window of its own
+            // a tab of the manager's window when it has them (Quick Deploy 0.25.0; separate
+            // plugin windows piled up); else a window of its own
             if (host.TryGetValue("tab", out var tk) && tk is Func<string, FrameworkElement, Action, Dictionary<string, object>> tab)
             {
                 tabView = v;
                 v.ShowSaved();
                 // in a tab, a column in the middle as wide as the manager's own pages, not the
-                // whole window (the user, 2026-11-28: "太分散到两边了")
+                // whole window
                 v.Root.MaxWidth = 1100;
                 var handle = tab(Title(lang), v.Root, () => { v.Close(); tabView = null; showTab = null; });
                 showTab = handle.TryGetValue("show", out var sh) ? sh as Action : null;
@@ -142,8 +142,7 @@ namespace Hd2Qd.HellForge
             /// <summary>The session's last status ("preparing", "observing", ...), from play's lines.</summary>
             string playStatus;
             /// <summary>While the session prepares: HellForge's build progress (its run folder's
-            /// mod-builds.json), so a long first build says what it does (the user, 2026-11-12: the
-            /// first code mod's start took 3 minutes, Zig downloaded, and nothing said so).</summary>
+            /// mod-builds.json), so a long first build says what it does.</summary>
             readonly DispatcherTimer buildPoll = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
 
             // ---------------------------------------------------------------- reading
@@ -158,8 +157,7 @@ namespace Hd2Qd.HellForge
             }
 
             /// <summary>The window's last read, drawn at once when it opens; the live read replaces
-            /// it about a second later (the user, 2026-11-12: the window stayed empty for one or two
-            /// seconds while six HellForge.Cli processes ran one after another).</summary>
+            /// it about a second later.</summary>
             static string SavedFile(string home) => System.IO.Path.Combine(home, "hellforge", "window.json");
 
             public void ShowSaved()
@@ -219,9 +217,8 @@ namespace Hd2Qd.HellForge
             }
 
             /// <summary>Every answer the window shows, read at once: each HellForge.Cli call is a
-            /// process of its own (status 0.18 s, mods 0.76 s, settings, profiles, logs and
-            /// languages 0.14-0.28 s each, 2026-11-12), so together they take about as long as the
-            /// mods list alone (0.81 s) instead of about 3 s one after another.</summary>
+            /// process of its own, so together they take about as long as the mods list alone
+            /// instead of one after another.</summary>
             static Answers ReadAnswers(string home, string officialData, bool sync)
             {
                 var a = new Answers { Install = Found(home, true) };
@@ -407,8 +404,7 @@ namespace Hd2Qd.HellForge
             {
                 tabs.Children.Clear();
                 if (install == null || status == null || !status.GameCopy) return;
-                // the profile on a tab of its own, HellForge's settings on another (the user, 2026-11-15:
-                // "档案…专门放在档案里；另一个“设置”就专门放 HellForge 设置")
+                // the profile on a tab of its own, HellForge's settings on another
                 foreach (var (key, text) in new[] { ("mods", T("tab_mods")), ("lobbies", T("tab_lobbies")), ("profile", T("tab_profile")), ("settings", T("tab_settings")), ("logs", T("tab_logs")) })
                 {
                     var rb = new RadioButton { Content = text, Style = S("Segment"), IsChecked = tab == key, GroupName = "hftab" };
@@ -533,7 +529,7 @@ namespace Hd2Qd.HellForge
                 var sw = new CheckBox { Style = S("Switch"), IsChecked = m.Enabled, VerticalAlignment = VerticalAlignment.Center, IsEnabled = !Locked && !m.Has("local-stats") && !managed,
                                         ToolTip = managed ? T("managed") : m.Enabled ? T("switch_off") : T("switch_on") };
                 // the switch read here, on the window's thread: Change runs its work on another, where
-                // reading a control throws and stopped the manager's window (issue 27, 2026-11-23)
+                // reading a control throws and stopped the manager's window (issue 27)
                 sw.Click += (s, e) => { var on = sw.IsChecked == true ? "yes" : "no"; Change(() => Hf.Run(install, "mod-switch", "--id", m.Id, "--on", on)); };
                 Cell(0, sw);
 
@@ -558,8 +554,7 @@ namespace Hd2Qd.HellForge
                     foreach (var r in Risks(lang, Scan.Of(mine.Library ?? ""), ported))
                         names.Children.Add(new TextBlock { Text = r, FontSize = 12, Foreground = B("Yellow"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) });
                 }
-                // with every gameplay mod set to this player only, a mod still shared says why (the
-                // user, 2026-11-15: "为什么这么多MOD被当成玩法？不是开了总开关？")
+                // with every gameplay mod set to this player only, a mod still shared says why
                 if (allOn && m.Group == "gameplay" && !m.Has("bundled"))
                 {
                     var refusal = Coop.RefusalOf(refusedAll, m);
@@ -574,7 +569,7 @@ namespace Hd2Qd.HellForge
                 var extras = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
                 if (mine == null && Collect.Offered(m, managed))
                 {
-                    // into the library, so a reinstall of HellForge keeps it (the user, 2026-11-16)
+                    // into the library, so a reinstall of HellForge keeps it
                     var blocked = Collect.Blocked(host);
                     var collect = Btn(T("collect"), false, () => CollectMod(m));
                     collect.IsEnabled = !Locked && blocked == null;
@@ -1574,7 +1569,7 @@ namespace Hd2Qd.HellForge
             {
                 // a session runs (started here, or by the manager): HellForge has its stand-ins for three
                 // of the copy's DLLs in place until it ends, and HellForge.exe, which knows only its own
-                // sessions, takes the copy for a broken one and shows its setup page (2026-11-12)
+                // sessions, takes the copy for a broken one and shows its setup page
                 if (status?.Running == true && !Ask(T("launcher_during_session"), T("open_hellforge"))) return;
                 try { Process.Start(new ProcessStartInfo(Install.Launcher(install)) { UseShellExecute = true, WorkingDirectory = install }); }
                 catch (Exception e) when (e is System.ComponentModel.Win32Exception || e is InvalidOperationException || e is FileNotFoundException) { Tell(e.Message); }

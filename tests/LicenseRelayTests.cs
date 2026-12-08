@@ -7,7 +7,7 @@ using Xunit;
 
 namespace HellForge.Tests
 {
-    /// <summary>Licensed mods on HellForge (0.15.0, the user 2026-11-17: "接入授权"): the player's
+    /// <summary>Licensed mods on HellForge (0.15.0): the player's
     /// licenses and online answers relayed into HellForge's sandboxed AppData and the sessions
     /// that ask; a session's question relayed out to the real AppData.</summary>
     public class LicenseRelayTests : IDisposable
@@ -83,7 +83,7 @@ namespace HellForge.Tests
         [Fact]
         public void A_sign_out_takes_the_license_away_from_the_sandbox_and_a_running_session()
         {
-            // the user, 2026-11-17: signed out in the manager, and the beacon on HellForge stayed lit
+            // for example: signed out in the manager, and the beacon on HellForge stayed lit
             Write(realDir, Issuer + ".txt", "HD2 MOD LICENSE 1\nlicense\n");
             Write(realDir, Issuer + ".attest", "HD2 MOD ATTEST 1\nanswer\n");
             Write(sessionDir, Issuer + ".ask", "HD2 MOD ASK 1\nthe session's\n");    // a session that asked before the manager started

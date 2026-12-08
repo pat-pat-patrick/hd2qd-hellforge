@@ -8,15 +8,14 @@ using System.Text;
 namespace Hd2Qd.HellForge
 {
     /// <summary>What the profile editor knows about the items a profile holds, read at run time from
-    /// the player's own HellForge (the user, 2026-11-15: a profile page that edits the profile, by
-    /// category, names where they can be had). Nothing of HellForge is shipped with the plugin
+    /// the player's own HellForge. Nothing of HellForge is shipped with the plugin
     /// (HellForge is GPL-3.0, the plugin MIT): it is read where it is installed, as its icon is.
     /// - The item catalogue (each item's progressionCategory, parent, consumable, cap): HellForge's
     ///   local backend serves it as /Progression/items and holds it as JSON text in
     ///   app\backend\HellForge.LocalBackend.exe (src/HellForge.LocalBackend/item-catalog.json); read
     ///   from there, kept in home\hellforge\catalogue.json while that file is unchanged.
     /// - app\progression-data.json: the level table, each weapon's mastery package, the warbonds.
-    /// - Names: the item ids are in no file of the game (research/item_names, 2026-11-15), so a name
+    /// - Names: the item ids are in no file of the game, so a name
     ///   comes from the newest session's arsenal.tsv (the game's weapon registry, in the game's
     ///   language), else from the community's English name (Data\community-names.json,
     ///   helldivers-2/json, MIT) turned into the game's official text in the window's language
@@ -232,7 +231,7 @@ namespace Hd2Qd.HellForge
 
             /// <summary>A word the game says in several places (a menu label, upper case in the armory): the
             /// translation most of its lines have ("EXPLOSIVE": 炸弹 twice, 爆炸品 once; the wiki's armory says
-            /// 炸弹, 2026-11-15); null when the game has none.</summary>
+            /// 炸弹); null when the game has none.</summary>
             public string Common(string english)
             {
                 if (string.IsNullOrEmpty(english) || !AnyCase.TryGetValue(english.Trim(), out var ids)) return null;
@@ -298,8 +297,8 @@ namespace Hd2Qd.HellForge
             return text;
         }
 
-        /// <summary>Each weapon's armory slot and class ("primary", "Assault Rifle"; the armory's own groups,
-        /// the user, 2026-11-15: weapon levels by the official weapon categories), by item id. Read from the
+        /// <summary>Each weapon's armory slot and class ("primary", "Assault Rifle"; the armory's own groups),
+        /// by item id. Read from the
         /// installed HellForge: the item ids' names from its mod SDK's app\sdk\hellforge_content.h
         /// ("#define HF_ITEM_... 0x...u /* name */", MIT-0), each name's slot and class from the stats
         /// schema HellForge.Core.dll holds as JSON text (targets.weapons: {name: {slot, class}}); kept in

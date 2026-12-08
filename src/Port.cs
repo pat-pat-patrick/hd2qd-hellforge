@@ -14,7 +14,7 @@ namespace Hd2Qd.HellForge
     /// - a strings table whose originals differ: the mod's changed lines carried onto HellForge's
     ///   table (Strings.ThreeWay), so lines the newer game changed do not leak in;
     /// - a render_config (a whole engine configuration): left out. One built on the newer game
-    ///   turned the whole scene false-colour on HellForge (2026-11-08, Super Holo HUD); without
+    ///   turned the whole scene false-colour on HellForge; without
     ///   it the game uses its own, and the rest of the mod still loads;
     /// - a shader_library (compiled shaders; HellForge rebuilds warbond materials in the old
     ///   shader layout, so the layouts differ) and a replaced game Lua script (a loader's boot,

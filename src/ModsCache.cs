@@ -9,12 +9,12 @@ using System.Threading.Tasks;
 namespace Hd2Qd.HellForge
 {
     /// <summary>HellForge's mod list (HellForge.Cli mods), kept while what it is read from is
-    /// unchanged. The command reads every mod each time: 0.74 s on 41 mods (2026-11-15), the
+    /// unchanged. The command reads every mod each time, the
     /// largest fixed part of a deploy. A deploy reads it before placing, when the mods folder is
     /// as the last deploy left it, so after each deploy the list is read again in the background
-    /// and the next deploy finds it ready (the user, 2026-11-15).
+    /// and the next deploy finds it ready.
     ///
-    /// What the list is read from (likely, checked 2026-11-15 on 0.4.0-beta): HellForge's own
+    /// What the list is read from (likely, 0.4.0-beta): HellForge's own
     /// program, and its mods folder: every mod HellForge lists, its own ones too, has its folder
     /// there, and so has the settings file (hellforge-mods.json). The key is every entry of that
     /// folder at any depth (name, size, time written) and app\cli's files, so a change made
@@ -87,7 +87,7 @@ namespace Hd2Qd.HellForge
                     else
                     {
                         // a folder by its name only: its time written moves a moment after a file in
-                        // it was written (proven: 1 ms later, 2026-11-15), and what it holds is listed anyway
+                        // it was written (proven), and what it holds is listed anyway
                         lines.Add("d|" + name);
                         if ((e.Attributes & FileAttributes.ReparsePoint) == 0) Walk((DirectoryInfo)e, name + "\\");
                     }

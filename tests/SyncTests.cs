@@ -7,7 +7,7 @@ using Xunit;
 
 namespace HellForge.Tests
 {
-    /// <summary>What the settings page adds from HellForge's launcher (the user, 2026-11-15): mod
+    /// <summary>What the settings page adds from HellForge's launcher: mod
     /// sync's switches, blocklist and downloads (SyncSettings, mods\hellforge-mods.json as
     /// external-launchers.md documents it), the settings fields read back, the templates' notes,
     /// and the shader cache being built (result.json, as HellForge's ShaderCache.Building).</summary>

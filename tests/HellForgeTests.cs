@@ -373,7 +373,7 @@ namespace HellForge.Tests
                 Assert.Empty(list.Problems);
                 Assert.Single(Coop.Refused(f.Home));
 
-                // while it is on, each covered mod's own switch is locked (the user, 2026-11-12):
+                // while it is on, each covered mod's own switch is locked:
                 // marked ones follow the setting, the refused one shows why; HellForge's own is free
                 var refusedNow = Coop.Refused(f.Home);
                 Assert.Equal("all", Coop.Lock(true, refusedNow, list.Mods.Single(m => m.Id == "a.free")));
@@ -499,7 +499,7 @@ namespace HellForge.Tests
         public void ACrashIsOnlyWhatTheLoaderOrWindowsRecorded()
         {
             var ended = new Hf.Session { Status = "observed", Completed = "2026-11-10T18:39:56Z", ExitCode = "0x00000001", Crashed = true };
-            // 2026-11-10: a normal quit on 25480438 writes dumps and exits with 1; HellForge says crashed
+            // a normal quit on 25480438 writes dumps and exits with 1; HellForge says crashed
             Assert.Equal(Hf.Ending.EndedWithError, Hf.EndingOf(ended, new Dictionary<string, object> { ["loaderCrash"] = null, ["windowsCrash"] = null }));
             Assert.Equal(Hf.Ending.EndedWithError, Hf.EndingOf(ended, new Dictionary<string, object> { ["windowsCrash"] = "none" }));
             Assert.Equal(Hf.Ending.Crashed, Hf.EndingOf(ended, new Dictionary<string, object> { ["loaderCrash"] = "0xC0000005 game.dll+0x1234" }));
@@ -512,7 +512,7 @@ namespace HellForge.Tests
         [Fact]
         public void StatusModsAndSettingsAreReadAsHellForgePrintsThem()
         {
-            // shapes printed by HellForge.Cli 0.4.0-beta on 2026-11-11 (names shortened)
+            // shapes printed by HellForge.Cli 0.4.0-beta (names shortened)
             var status = Hf.ParseStatus(Json.Obj("{\"install\":\"X\",\"gameBuild\":\"25480438\",\"hellforge\":\"0.4.0-beta (d8a8b46)\",\"engine\":\"0.1.47\",\"modSdk\":16," +
                 "\"ready\":{\"gameCopy\":true,\"sessionRunner\":true,\"linuxNamespace\":false},\"networkBlock\":\"wfp\"," +
                 "\"settings\":{\"profile\":\"default\",\"war\":\"live\",\"sandbox\":true}," +
@@ -566,7 +566,7 @@ namespace HellForge.Tests
                 Assert.Empty(en.Except(f.Value.Keys));
             // every text the code asks for exists in English
             // found up from the tests' output folder: asm.Location is a shadow copy under Temp, where
-            // no src was ever found and this check was skipped without a word (2026-11-28)
+            // no src was ever found and this check was skipped without a word
             string src = null;
             for (var d = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory); d != null && src == null; d = d.Parent)
                 if (File.Exists(Path.Combine(d.FullName, "src", "HD2QD.HellForge.csproj"))) src = Path.Combine(d.FullName, "src");
@@ -575,7 +575,7 @@ namespace HellForge.Tests
                     foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(cs), "\\bT\\(\"([a-z_0-9]+)\"\\s*[,)]"))     // a whole key, not a prefix put together at run time
                         Assert.True(files["Lang.en.json"].ContainsKey(m.Groups[1].Value), m.Groups[1].Value + " in " + Path.GetFileName(cs));
             // Change and Local run their work on another thread: a control read inside it throws and
-            // stops the manager's window (issue 27, 2026-11-23: a mod's switch); read it before
+            // stops the manager's window (issue 27: a mod's switch); read it before
             foreach (var cs in Directory.GetFiles(src, "*.cs"))
                 foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(cs), @"(?:Change|Local)\(\(\) =>[^\n]*\.(?:IsChecked|Text|Value|SelectedItem|SelectedIndex)\b"))
                     Assert.Fail("a control read on the worker in " + Path.GetFileName(cs) + ": " + m.Value);

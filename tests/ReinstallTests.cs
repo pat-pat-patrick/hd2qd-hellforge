@@ -7,7 +7,7 @@ using Xunit;
 
 namespace HellForge.Tests
 {
-    /// <summary>Reinstalling HellForge (the user, 2026-11-16): what the installation keeps for its
+    /// <summary>Reinstalling HellForge: what the installation keeps for its
     /// player backed up and restored as far as the HellForge then there takes it (Reinstall), and a
     /// mod HellForge has from elsewhere put into the library first (Collect).</summary>
     public class ReinstallTests
